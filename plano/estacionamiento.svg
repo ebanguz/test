@@ -1,149 +1,188 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Plano de estacionamiento - Salón de Asambleas">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 935 895" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Plano de estacionamiento - Salón de Asambleas">
   <defs>
-    <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d9dde1"/>
-      <stop offset="1" stop-color="#c7ccd1"/>
-    </linearGradient>
-    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#22a45d"/>
-      <stop offset="1" stop-color="#138a48"/>
-    </linearGradient>
-    <style>
-      .lbl{fill:#1f2937;font-weight:700}
-      .rowlbl{fill:#ffffff;font-weight:700;font-size:15px}
-      .stall{stroke:#ffffff;stroke-width:2}
-      .marker{cursor:pointer}
-      .mnum{fill:#ffffff;font-weight:700;font-size:13px;text-anchor:middle;dominant-baseline:central}
-      .arrow{fill:#ffffff}
-    </style>
+    <pattern id="tk" width="12" height="24" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="24" stroke="#ffffff" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="tkd" width="11" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <line x1="0" y1="0" x2="0" y2="22" stroke="#ffffff" stroke-width="1.4"/>
+    </pattern>
+    <symbol id="ped" viewBox="0 0 24 36">
+      <circle cx="12" cy="7.5" r="6.5"/>
+      <path d="M1.5,36 C1.5,19 22.5,19 22.5,36 Z"/>
+    </symbol>
+    <symbol id="arr" viewBox="0 0 26 16">
+      <path d="M0,5 H17 V1 L26,8 17,15 V11 H0 Z"/>
+    </symbol>
   </defs>
 
-  <!-- ===== Fondo general ===== -->
-  <rect x="0" y="0" width="1200" height="1100" fill="#ffffff"/>
+  <rect width="935" height="895" fill="#ffffff"/>
 
-  <!-- ===== Salón de Asambleas ===== -->
+  <!-- ===================== SALÓN DE ASAMBLEAS ===================== -->
+  <g fill="none" stroke="#231f20" stroke-width="1.6">
+    <path d="M60,52 H150 V74 H188 V58"/>
+    <path d="M60,52 V100 H150"/>
+    <path d="M150,100 V74"/>
+    <path d="M188,58 V100 H150"/>
+    <line x1="188" y1="64" x2="205" y2="64"/>
+    <path d="M205,52 H512 V100 H470 V126 H440 V148 H372 V126 H300 V100 H205 Z"/>
+  </g>
+  <text x="358" y="84" text-anchor="middle" fill="#231f20" font-weight="700" font-size="19" letter-spacing="2.5">SALÓN DE ASAMBLEAS</text>
+  <path d="M349,148 V224 M363,148 V224" stroke="#231f20" stroke-width="1.4" fill="none"/>
+  <circle cx="246" cy="164" r="17" fill="none" stroke="#bcc3c9" stroke-width="1.6"/>
+  <path d="M240,156 c-3,2 -3,7 1,8 c0,4 5,6 8,2 c4,1 6,-4 3,-7 c1,-4 -4,-7 -8,-4 c-1,-1 -2,-1 -4,0 z" fill="#1f5fa6"/>
+
+  <!-- ===================== SUPERFICIE (ASFALTO) ===================== -->
+  <path d="M120,224 H612 L700,240 L778,200 L840,302 L906,516 L660,688 L600,690
+           C520,742 360,744 248,726 L150,726 L92,688 L120,612 Z"
+        fill="#c9ced3"/>
+
+  <!-- Centro Educativo (vía de acceso, gris claro) -->
+  <path d="M120,612 L92,688 L150,726 L122,740 L48,694 L100,628 Z" fill="#dfe3e6"/>
+  <text x="86" y="690" font-size="12" fill="#3a3f45" font-style="italic" transform="rotate(-38 86 690)">Centro Educativo</text>
+
+  <!-- Césped inferior (verde vivo, creciente) -->
+  <path d="M168,708 C300,742 470,734 588,694 L642,690 C548,744 360,746 250,724 Z" fill="#27ad4c"/>
+
+  <!-- ===================== FILAS A/B ===================== -->
   <g>
-    <path d="M80,55 h120 v18 h-120 z" fill="none" stroke="#1f2937" stroke-width="2"/>
-    <path d="M200,40 h360 l0,30 40,0 0,60 -440,0 z" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
-    <text x="380" y="78" text-anchor="middle" class="lbl" font-size="22" letter-spacing="2">SALÓN DE ASAMBLEAS</text>
-    <!-- conector hacia el estacionamiento -->
-    <path d="M360,130 v70 h20 v-70 z" fill="#eef1f3" stroke="#cdd3d8"/>
-    <!-- planta decorativa azul -->
-    <circle cx="250" cy="165" r="16" fill="#1f6fb2"/>
+    <!-- ROW 1 -->
+    <rect x="160" y="256" width="278" height="12" rx="5" fill="#18a04c"/>
+    <rect x="160" y="268" width="278" height="20" fill="#9bd1ad"/><rect x="160" y="268" width="278" height="20" fill="url(#tk)"/>
+    <rect x="496" y="256" width="118" height="12" rx="5" fill="#18a04c"/>
+    <rect x="496" y="268" width="118" height="20" fill="#9bd1ad"/><rect x="496" y="268" width="118" height="20" fill="url(#tk)"/>
+    <text x="430" y="283" text-anchor="end" fill="#231f20" font-weight="700" font-size="13">1A</text>
+    <text x="500" y="283" fill="#231f20" font-weight="700" font-size="13">1B</text>
+    <!-- ROW 2 -->
+    <rect x="160" y="334" width="290" height="12" rx="5" fill="#18a04c"/>
+    <rect x="160" y="346" width="290" height="20" fill="#9bd1ad"/><rect x="160" y="346" width="290" height="20" fill="url(#tk)"/>
+    <rect x="496" y="334" width="146" height="12" rx="5" fill="#18a04c"/>
+    <rect x="496" y="346" width="146" height="20" fill="#9bd1ad"/><rect x="496" y="346" width="146" height="20" fill="url(#tk)"/>
+    <text x="430" y="361" text-anchor="end" fill="#231f20" font-weight="700" font-size="13">2A</text>
+    <text x="500" y="361" fill="#231f20" font-weight="700" font-size="13">2B</text>
+    <!-- ROW 3 -->
+    <rect x="160" y="412" width="300" height="12" rx="5" fill="#18a04c"/>
+    <rect x="160" y="424" width="300" height="20" fill="#9bd1ad"/><rect x="160" y="424" width="300" height="20" fill="url(#tk)"/>
+    <rect x="496" y="412" width="116" height="12" rx="5" fill="#18a04c"/>
+    <rect x="496" y="424" width="116" height="20" fill="#9bd1ad"/><rect x="496" y="424" width="116" height="20" fill="url(#tk)"/>
+    <text x="430" y="439" text-anchor="end" fill="#231f20" font-weight="700" font-size="13">3A</text>
+    <text x="500" y="439" fill="#231f20" font-weight="700" font-size="13">3B</text>
+    <!-- ROW 4 -->
+    <rect x="160" y="490" width="300" height="12" rx="5" fill="#18a04c"/>
+    <rect x="160" y="502" width="300" height="20" fill="#9bd1ad"/><rect x="160" y="502" width="300" height="20" fill="url(#tk)"/>
+    <rect x="496" y="490" width="104" height="12" rx="5" fill="#18a04c"/>
+    <rect x="496" y="502" width="104" height="20" fill="#9bd1ad"/><rect x="496" y="502" width="104" height="20" fill="url(#tk)"/>
+    <text x="430" y="517" text-anchor="end" fill="#231f20" font-weight="700" font-size="13">4A</text>
+    <text x="500" y="517" fill="#231f20" font-weight="700" font-size="13">4B</text>
+    <!-- ROW 5 -->
+    <rect x="195" y="568" width="245" height="12" rx="5" fill="#18a04c"/>
+    <rect x="195" y="580" width="245" height="20" fill="#9bd1ad"/><rect x="195" y="580" width="245" height="20" fill="url(#tk)"/>
+    <rect x="496" y="568" width="120" height="12" rx="5" fill="#18a04c"/>
+    <rect x="496" y="580" width="120" height="20" fill="#9bd1ad"/><rect x="496" y="580" width="120" height="20" fill="url(#tk)"/>
+    <text x="430" y="585" text-anchor="end" fill="#231f20" font-weight="700" font-size="13">5A</text>
+    <text x="500" y="585" fill="#231f20" font-weight="700" font-size="13">5B</text>
+    <!-- ROW 6 -->
+    <rect x="218" y="646" width="222" height="18" fill="#9bd1ad"/><rect x="218" y="646" width="222" height="18" fill="url(#tk)"/>
+    <rect x="496" y="646" width="120" height="18" fill="#9bd1ad"/><rect x="496" y="646" width="120" height="18" fill="url(#tk)"/>
+    <text x="430" y="660" text-anchor="end" fill="#231f20" font-weight="700" font-size="13">6A</text>
+    <text x="500" y="660" fill="#231f20" font-weight="700" font-size="13">6B</text>
   </g>
 
-  <!-- ===== Superficie del estacionamiento (asfalto) ===== -->
-  <path d="M130,205 H770 L1075,250 1110,360 1095,640 980,690 760,1010 250,1010 130,860 Z"
-        fill="url(#asphalt)" stroke="#b6bcc2" stroke-width="2"/>
+  <!-- ===================== PASILLO CENTRAL ===================== -->
+  <rect x="444" y="226" width="48" height="494" fill="#eef1f3"/>
+  <g stroke="#ffffff" stroke-width="2.4">
+    <line x1="444" y1="234" x2="492" y2="234"/><line x1="444" y1="240" x2="492" y2="240"/><line x1="444" y1="246" x2="492" y2="246"/>
+  </g>
+  <line x1="468" y1="226" x2="468" y2="720" stroke="#c9ced3" stroke-width="1"/>
 
-  <!-- borde verde izquierdo (Centro Educativo) -->
-  <path d="M130,860 L130,560 150,560 150,860 Z" fill="url(#green)"/>
-  <text x="70" y="790" class="lbl" font-size="15" transform="rotate(-90 70 790)" fill="#555">Centro Educativo</text>
+  <!-- ===================== DIAGONALES VERDES (isletas) ===================== -->
+  <polygon points="612,282 626,279 632,318 618,321" fill="#18a04c"/>
+  <polygon points="616,390 636,386 660,500 640,505" fill="#18a04c"/>
 
-  <!-- ===== Pasillo central + escaleras ===== -->
-  <rect x="455" y="235" width="90" height="700" fill="#eef1f3" stroke="#cdd3d8"/>
-  <!-- escaleras (hatch) arriba, medio y abajo -->
-  <g stroke="#9aa2aa" stroke-width="2">
-    <line x1="455" y1="250" x2="545" y2="250"/><line x1="455" y1="262" x2="545" y2="262"/><line x1="455" y1="274" x2="545" y2="274"/>
-    <line x1="455" y1="560" x2="545" y2="560"/><line x1="455" y1="572" x2="545" y2="572"/><line x1="455" y1="584" x2="545" y2="584"/>
-    <line x1="455" y1="905" x2="545" y2="905"/><line x1="455" y1="917" x2="545" y2="917"/><line x1="455" y1="929" x2="545" y2="929"/>
+  <!-- ===================== LOTE DIAGONAL DERECHO ===================== -->
+  <g stroke="#c2c7cc" stroke-width="1" fill="#e6eaed">
+    <polygon points="664,256 808,232 814,262 670,288"/>
+    <polygon points="672,296 816,272 822,302 678,328"/>
+    <polygon points="680,336 824,312 830,342 686,368"/>
+    <polygon points="688,376 830,354 836,384 694,408"/>
+    <polygon points="696,416 826,398 832,428 702,448"/>
+    <polygon points="704,456 800,442 806,472 710,490"/>
+  </g>
+  <g fill="url(#tkd)">
+    <polygon points="664,256 808,232 814,262 670,288"/>
+    <polygon points="672,296 816,272 822,302 678,328"/>
+    <polygon points="680,336 824,312 830,342 686,368"/>
+    <polygon points="688,376 830,354 836,384 694,408"/>
   </g>
 
-  <!-- ===== Filas de estacionamiento (medianas verdes A / B) ===== -->
-  <!-- macro para cada fila: dos barras verdes (A izq, B der) + etiqueta -->
+  <!-- rampa oscura (banda diagonal que bordea el lado derecho) -->
+  <polygon points="840,302 906,516 660,688 648,652 846,500 788,322" fill="#3a3f45"/>
+
+  <!-- ===================== ÍCONOS / FLECHAS ===================== -->
+  <g fill="#6f747a">
+    <use href="#ped" x="460" y="228" width="16" height="24"/>
+    <use href="#ped" x="460" y="304" width="16" height="24"/>
+    <use href="#ped" x="460" y="382" width="16" height="24"/>
+    <use href="#ped" x="460" y="460" width="16" height="24"/>
+    <use href="#ped" x="460" y="538" width="16" height="24"/>
+    <use href="#ped" x="460" y="616" width="16" height="24"/>
+    <use href="#ped" x="132" y="330" width="16" height="24"/>
+    <use href="#ped" x="132" y="486" width="16" height="24"/>
+    <use href="#ped" x="178" y="618" width="16" height="24"/>
+    <use href="#ped" x="640" y="328" width="16" height="24"/>
+    <use href="#ped" x="668" y="252" width="16" height="24"/>
+    <use href="#ped" x="648" y="412" width="16" height="24"/>
+    <use href="#ped" x="612" y="556" width="16" height="24"/>
+    <use href="#ped" x="700" y="248" width="16" height="24"/>
+    <use href="#ped" x="700" y="470" width="16" height="24"/>
+    <use href="#ped" x="512" y="654" width="16" height="24"/>
+    <use href="#ped" x="536" y="654" width="16" height="24"/>
+  </g>
+
+  <g fill="#e2231a">
+    <use href="#ped" x="196" y="272" width="15" height="22"/>
+    <use href="#ped" x="238" y="272" width="15" height="22"/>
+    <use href="#ped" x="288" y="272" width="15" height="22"/>
+    <use href="#ped" x="338" y="272" width="15" height="22"/>
+    <use href="#ped" x="520" y="272" width="15" height="22"/>
+    <use href="#ped" x="200" y="350" width="15" height="22"/>
+    <use href="#ped" x="300" y="350" width="15" height="22"/>
+    <use href="#ped" x="520" y="350" width="15" height="22"/>
+  </g>
+
+  <g fill="#231f20">
+    <use href="#arr" x="278" y="232" width="18" height="11"/><use href="#arr" x="300" y="232" width="18" height="11"/>
+    <use href="#arr" x="430" y="232" width="18" height="11"/><use href="#arr" x="452" y="232" width="18" height="11"/>
+    <use href="#arr" x="430" y="304" width="18" height="11"/>
+    <use href="#arr" x="430" y="382" width="18" height="11"/>
+    <use href="#arr" x="300" y="650" width="18" height="11"/><use href="#arr" x="430" y="650" width="18" height="11"/>
+    <use href="#arr" x="668" y="276" width="14" height="9" transform="rotate(90 675 280)"/>
+    <use href="#arr" x="560" y="468" width="14" height="9" transform="rotate(40 567 472)"/>
+    <use href="#arr" x="560" y="480" width="14" height="9" transform="rotate(40 567 484)"/>
+  </g>
+  <g fill="#231f20">
+    <use href="#arr" x="118" y="318" width="16" height="10" transform="rotate(-90 126 323)"/>
+    <use href="#arr" x="118" y="540" width="16" height="10" transform="rotate(-90 126 545)"/>
+  </g>
+  <g fill="#27ad4c">
+    <use href="#arr" x="108" y="676" width="16" height="10" transform="rotate(-90 116 681)"/>
+    <use href="#arr" x="124" y="676" width="16" height="10" transform="rotate(-90 132 681)"/>
+  </g>
+
+  <!-- ===================== ENTRADA / SALIDA ===================== -->
+  <text x="118" y="722" font-size="11" font-weight="700" fill="#231f20" letter-spacing="1">ENTRADA</text>
+  <text x="588" y="690" font-size="11" font-weight="700" fill="#231f20" letter-spacing="1">SALIDA</text>
+  <g fill="#231f20">
+    <use href="#arr" x="566" y="636" width="16" height="10" transform="rotate(42 574 641)"/>
+    <use href="#arr" x="566" y="650" width="16" height="10" transform="rotate(42 574 655)"/>
+  </g>
+
+  <!-- ===================== LEYENDA ===================== -->
   <g>
-    <!-- fila 1 -->
-    <rect x="165" y="290" width="270" height="22" rx="4" fill="url(#green)"/>
-    <rect x="565" y="290" width="205" height="22" rx="4" fill="url(#green)"/>
-    <text x="445" y="306" text-anchor="end" class="rowlbl" fill="#0c5">1A</text>
-    <text x="555" y="306" class="rowlbl" fill="#0c5">1B</text>
-    <!-- fila 2 -->
-    <rect x="165" y="370" width="270" height="22" rx="4" fill="url(#green)"/>
-    <rect x="565" y="370" width="205" height="22" rx="4" fill="url(#green)"/>
-    <text x="445" y="386" text-anchor="end" class="rowlbl" fill="#0c5">2A</text>
-    <text x="555" y="386" class="rowlbl" fill="#0c5">2B</text>
-    <!-- fila 3 -->
-    <rect x="165" y="450" width="270" height="22" rx="4" fill="url(#green)"/>
-    <rect x="565" y="450" width="205" height="22" rx="4" fill="url(#green)"/>
-    <text x="445" y="466" text-anchor="end" class="rowlbl" fill="#0c5">3A</text>
-    <text x="555" y="466" class="rowlbl" fill="#0c5">3B</text>
-    <!-- fila 4 -->
-    <rect x="165" y="530" width="270" height="22" rx="4" fill="url(#green)"/>
-    <rect x="565" y="530" width="205" height="22" rx="4" fill="url(#green)"/>
-    <text x="445" y="546" text-anchor="end" class="rowlbl" fill="#0c5">4A</text>
-    <text x="555" y="546" class="rowlbl" fill="#0c5">4B</text>
-    <!-- fila 5 -->
-    <rect x="165" y="610" width="270" height="22" rx="4" fill="url(#green)"/>
-    <rect x="565" y="610" width="205" height="22" rx="4" fill="url(#green)"/>
-    <text x="445" y="626" text-anchor="end" class="rowlbl" fill="#0c5">5A</text>
-    <text x="555" y="626" class="rowlbl" fill="#0c5">5B</text>
-    <!-- fila 6 -->
-    <rect x="165" y="690" width="270" height="22" rx="4" fill="url(#green)"/>
-    <rect x="565" y="690" width="205" height="22" rx="4" fill="url(#green)"/>
-    <text x="445" y="706" text-anchor="end" class="rowlbl" fill="#0c5">6A</text>
-    <text x="555" y="706" class="rowlbl" fill="#0c5">6B</text>
-  </g>
-
-  <!-- banda verde curva inferior (entrada) -->
-  <path d="M150,760 Q150,860 250,860 H700 Q760,860 760,800 L740,760 Z" fill="url(#green)" opacity="0.9"/>
-
-  <!-- ===== Lote diagonal derecho (estacionamiento angular) ===== -->
-  <g stroke="#ffffff" stroke-width="2" fill="#e3e7ea">
-    <polygon points="845,265 1045,300 1035,345 835,310"/>
-    <polygon points="850,330 1050,365 1040,410 840,375"/>
-    <polygon points="855,395 1055,430 1045,475 845,440"/>
-    <polygon points="860,460 1060,495 1050,540 850,505"/>
-    <polygon points="865,525 1045,558 1035,603 855,570"/>
-    <polygon points="868,592 1010,618 1000,663 858,637"/>
-  </g>
-  <!-- rampa oscura -->
-  <path d="M1050,300 L1130,360 1095,660 1010,690 1075,470 Z" fill="#2b3036"/>
-
-  <!-- ===== Entrada / Salida ===== -->
-  <text x="200" y="905" class="lbl" font-size="14" fill="#c0392b">ENTRADA</text>
-  <g class="arrow" fill="#1f9d55"><path d="M180,940 l16,-9 0,18 z"/><path d="M205,940 l16,-9 0,18 z"/></g>
-  <text x="780" y="700" class="lbl" font-size="14" fill="#c0392b">SALIDA</text>
-  <g class="arrow" fill="#c0392b"><path d="M820,720 l-16,-9 0,18 z"/></g>
-
-  <!-- ===== MARCADORES DE PUNTOS P1..P22 ===== -->
-  <!-- Fijo=gris #5b6770 · Flotante=rojo #e11d2a (ver leyenda) -->
-  <g class="markers">
-    <!-- A-side cabeceras -->
-    <g class="marker" id="P6"><circle cx="435" cy="300" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="300" class="mnum">6</text></g>
-    <g class="marker" id="P7"><circle cx="435" cy="380" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="380" class="mnum">7</text></g>
-    <g class="marker" id="P12"><circle cx="435" cy="460" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="460" class="mnum">12</text></g>
-    <g class="marker" id="P13"><circle cx="435" cy="540" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="540" class="mnum">13</text></g>
-    <g class="marker" id="P9"><circle cx="435" cy="620" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="620" class="mnum">9</text></g>
-    <g class="marker" id="P1"><circle cx="435" cy="700" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="700" class="mnum">1</text></g>
-    <!-- B-side cabeceras -->
-    <g class="marker" id="P19"><circle cx="565" cy="300" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="300" class="mnum">19</text></g>
-    <g class="marker" id="P20"><circle cx="565" cy="380" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="380" class="mnum">20</text></g>
-    <g class="marker" id="P21"><circle cx="565" cy="460" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="460" class="mnum">21</text></g>
-    <g class="marker" id="P22"><circle cx="565" cy="540" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="540" class="mnum">22</text></g>
-    <g class="marker" id="P2"><circle cx="565" cy="620" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="620" class="mnum">2</text></g>
-    <g class="marker" id="P8"><circle cx="565" cy="700" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="700" class="mnum">8</text></g>
-    <!-- Flotantes (izquierda, en rojo) -->
-    <g class="marker" id="P14"><circle cx="165" cy="330" r="14" fill="#e11d2a" stroke="#fff" stroke-width="2"/><text x="165" y="330" class="mnum">14</text></g>
-    <g class="marker" id="P15"><circle cx="165" cy="450" r="14" fill="#e11d2a" stroke="#fff" stroke-width="2"/><text x="165" y="450" class="mnum">15</text></g>
-    <g class="marker" id="P16"><circle cx="165" cy="570" r="14" fill="#e11d2a" stroke="#fff" stroke-width="2"/><text x="165" y="570" class="mnum">16</text></g>
-    <g class="marker" id="P17"><circle cx="165" cy="690" r="14" fill="#e11d2a" stroke="#fff" stroke-width="2"/><text x="165" y="690" class="mnum">17</text></g>
-    <!-- Lote diagonal derecho -->
-    <g class="marker" id="P18"><circle cx="915" cy="330" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="915" y="330" class="mnum">18</text></g>
-    <g class="marker" id="P10"><circle cx="950" cy="470" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="950" y="470" class="mnum">10</text></g>
-    <g class="marker" id="P11"><circle cx="935" cy="600" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="935" y="600" class="mnum">11</text></g>
-    <!-- Entrada / Salida -->
-    <g class="marker" id="P3"><circle cx="250" cy="820" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="250" y="820" class="mnum">3</text></g>
-    <g class="marker" id="P5"><circle cx="620" cy="800" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="620" y="800" class="mnum">5</text></g>
-    <g class="marker" id="P4"><circle cx="720" cy="770" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="720" y="770" class="mnum">4</text></g>
-  </g>
-
-  <!-- ===== Leyenda ===== -->
-  <g>
-    <rect x="820" y="940" width="300" height="40" rx="4" fill="#9aa2aa"/>
-    <text x="970" y="958" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Acomodadores de Estacionamiento</text>
-    <text x="970" y="974" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Puntos Fijos</text>
-    <rect x="820" y="985" width="300" height="40" rx="4" fill="#e11d2a"/>
-    <text x="970" y="1003" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Acomodadores de Estacionamiento</text>
-    <text x="970" y="1019" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Flotantes</text>
+    <rect x="620" y="772" width="300" height="44" fill="#a7adb3"/>
+    <text x="770" y="790" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Acomodadores de Estacionamiento</text>
+    <text x="770" y="807" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Puntos Fijos</text>
+    <rect x="620" y="820" width="300" height="44" fill="#e2231a"/>
+    <text x="770" y="838" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Acomodadores de Estacionamiento</text>
+    <text x="770" y="855" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Flotantes</text>
   </g>
 </svg>
