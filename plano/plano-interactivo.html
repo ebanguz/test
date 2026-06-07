@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano interactivo · Acomodadores (DEMO offline)</title>
+<style>
+  :root{--azul:#1f3a5f;--verde:#1f9d55;--ambar:#e0a800;--gris:#9aa2aa;--rojo:#e11d2a}
+  *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef1f3;color:#1f2937}
+  header{background:var(--azul);color:#fff;padding:12px 16px}header h1{margin:0;font-size:18px}
+  header p{margin:2px 0 0;font-size:12px;opacity:.85}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid #dde2e6}
+  label{font-size:11px;display:block;color:#555;margin-bottom:2px}
+  select,input{padding:8px;border:1px solid #c7ccd1;border-radius:8px;font-size:14px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;padding:8px 16px;font-size:12px;background:#fff;border-bottom:1px solid #dde2e6}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  #wrap{padding:10px}svg{width:100%;height:auto;background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  .marker{cursor:pointer;transition:transform .1s}.marker:hover{transform:scale(1.15)}
+  .mnum{fill:#fff;font-weight:700;font-size:13px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  #overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:16px}
+  #modal{background:#fff;border-radius:16px;max-width:380px;width:100%;overflow:hidden}
+  .mhead{background:var(--azul);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+  .mbody{padding:16px}.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee;font-size:14px}
+  .row span:first-child{color:#777}a.call{display:block;text-align:center;margin-top:14px;background:var(--verde);color:#fff;padding:11px;border-radius:10px;text-decoration:none;font-weight:700}
+  #close{cursor:pointer;font-size:22px}
+  .tag{display:inline-block;background:#fff3cd;color:#7a5b00;font-size:11px;padding:2px 8px;border-radius:10px;margin-left:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🅿️ Acomodadores de Estacionamiento <span class="tag">DEMO offline</span></h1>
+  <p>Demostración con datos de muestra. La versión real lee de Google Sheets en vivo.</p>
+</header>
+<div class="controls">
+  <div><label>Día</label><select id="dia"><option>Viernes</option><option>Domingo</option></select></div>
+  <div><label>Turno</label><select id="turno"><option>Intermedio</option><option>Tarde</option></select></div>
+</div>
+<div class="legend">
+  <span><i class="dot" style="background:var(--verde)"></i>Cubierto</span>
+  <span><i class="dot" style="background:var(--ambar)"></i>Sin teléfono</span>
+  <span><i class="dot" style="background:var(--gris)"></i>Sin asignar</span>
+  <span><i class="dot" style="background:var(--rojo)"></i>Flotante</span>
+</div>
+<div id="wrap">
+<svg id="plano" viewBox="0 0 1200 1100" preserveAspectRatio="xMidYMid meet" font-family="Arial">
+  <defs>
+    <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dde1"/><stop offset="1" stop-color="#c7ccd1"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22a45d"/><stop offset="1" stop-color="#138a48"/></linearGradient>
+  </defs>
+  <rect width="1200" height="1100" fill="#fff"/>
+  <path d="M80,55 h120 v18 h-120 z" fill="none" stroke="#1f2937" stroke-width="2"/>
+  <path d="M200,40 h360 l0,30 40,0 0,60 -440,0 z" fill="#fff" stroke="#1f2937" stroke-width="2"/>
+  <text x="380" y="78" text-anchor="middle" fill="#1f2937" font-weight="700" font-size="22" letter-spacing="2">SALÓN DE ASAMBLEAS</text>
+  <path d="M360,130 v70 h20 v-70 z" fill="#eef1f3" stroke="#cdd3d8"/><circle cx="250" cy="165" r="16" fill="#1f6fb2"/>
+  <path d="M130,205 H770 L1075,250 1110,360 1095,640 980,690 760,1010 250,1010 130,860 Z" fill="url(#asphalt)" stroke="#b6bcc2" stroke-width="2"/>
+  <path d="M130,860 L130,560 150,560 150,860 Z" fill="url(#green)"/>
+  <text x="70" y="790" font-size="15" fill="#555" transform="rotate(-90 70 790)">Centro Educativo</text>
+  <rect x="455" y="235" width="90" height="700" fill="#eef1f3" stroke="#cdd3d8"/>
+  <g stroke="#9aa2aa" stroke-width="2">
+    <line x1="455" y1="250" x2="545" y2="250"/><line x1="455" y1="262" x2="545" y2="262"/><line x1="455" y1="274" x2="545" y2="274"/>
+    <line x1="455" y1="560" x2="545" y2="560"/><line x1="455" y1="572" x2="545" y2="572"/><line x1="455" y1="584" x2="545" y2="584"/>
+    <line x1="455" y1="905" x2="545" y2="905"/><line x1="455" y1="917" x2="545" y2="917"/><line x1="455" y1="929" x2="545" y2="929"/>
+  </g>
+  <g>
+    <rect x="165" y="290" width="270" height="22" rx="4" fill="url(#green)"/><rect x="565" y="290" width="205" height="22" rx="4" fill="url(#green)"/><text x="445" y="306" text-anchor="end" fill="#0c5" font-weight="700" font-size="15">1A</text><text x="555" y="306" fill="#0c5" font-weight="700" font-size="15">1B</text>
+    <rect x="165" y="370" width="270" height="22" rx="4" fill="url(#green)"/><rect x="565" y="370" width="205" height="22" rx="4" fill="url(#green)"/><text x="445" y="386" text-anchor="end" fill="#0c5" font-weight="700" font-size="15">2A</text><text x="555" y="386" fill="#0c5" font-weight="700" font-size="15">2B</text>
+    <rect x="165" y="450" width="270" height="22" rx="4" fill="url(#green)"/><rect x="565" y="450" width="205" height="22" rx="4" fill="url(#green)"/><text x="445" y="466" text-anchor="end" fill="#0c5" font-weight="700" font-size="15">3A</text><text x="555" y="466" fill="#0c5" font-weight="700" font-size="15">3B</text>
+    <rect x="165" y="530" width="270" height="22" rx="4" fill="url(#green)"/><rect x="565" y="530" width="205" height="22" rx="4" fill="url(#green)"/><text x="445" y="546" text-anchor="end" fill="#0c5" font-weight="700" font-size="15">4A</text><text x="555" y="546" fill="#0c5" font-weight="700" font-size="15">4B</text>
+    <rect x="165" y="610" width="270" height="22" rx="4" fill="url(#green)"/><rect x="565" y="610" width="205" height="22" rx="4" fill="url(#green)"/><text x="445" y="626" text-anchor="end" fill="#0c5" font-weight="700" font-size="15">5A</text><text x="555" y="626" fill="#0c5" font-weight="700" font-size="15">5B</text>
+    <rect x="165" y="690" width="270" height="22" rx="4" fill="url(#green)"/><rect x="565" y="690" width="205" height="22" rx="4" fill="url(#green)"/><text x="445" y="706" text-anchor="end" fill="#0c5" font-weight="700" font-size="15">6A</text><text x="555" y="706" fill="#0c5" font-weight="700" font-size="15">6B</text>
+  </g>
+  <path d="M150,760 Q150,860 250,860 H700 Q760,860 760,800 L740,760 Z" fill="url(#green)" opacity="0.9"/>
+  <g stroke="#fff" stroke-width="2" fill="#e3e7ea">
+    <polygon points="845,265 1045,300 1035,345 835,310"/><polygon points="850,330 1050,365 1040,410 840,375"/><polygon points="855,395 1055,430 1045,475 845,440"/><polygon points="860,460 1060,495 1050,540 850,505"/><polygon points="865,525 1045,558 1035,603 855,570"/><polygon points="868,592 1010,618 1000,663 858,637"/>
+  </g>
+  <path d="M1050,300 L1130,360 1095,660 1010,690 1075,470 Z" fill="#2b3036"/>
+  <text x="200" y="905" font-size="14" font-weight="700" fill="#c0392b">ENTRADA</text>
+  <g fill="#1f9d55"><path d="M180,940 l16,-9 0,18 z"/><path d="M205,940 l16,-9 0,18 z"/></g>
+  <text x="780" y="700" font-size="14" font-weight="700" fill="#c0392b">SALIDA</text><g fill="#c0392b"><path d="M820,720 l-16,-9 0,18 z"/></g>
+  <rect x="820" y="940" width="300" height="40" rx="4" fill="#9aa2aa"/><text x="970" y="958" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Acomodadores de Estacionamiento</text><text x="970" y="974" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Puntos Fijos</text>
+  <rect x="820" y="985" width="300" height="40" rx="4" fill="#e11d2a"/><text x="970" y="1003" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Acomodadores de Estacionamiento</text><text x="970" y="1019" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Flotantes</text>
+  <g id="markers"></g>
+</svg>
+</div>
+<div id="overlay"><div id="modal"><div class="mhead"><b id="m-titulo">Punto</b><span id="close">&times;</span></div><div class="mbody" id="m-body"></div></div></div>
+
+<script>
+// ---- Catálogo de puntos (espejo de la hoja Puntos) ----
+var PUNTOS = [
+ {id:'P1',n:1,t:'Fijo',x:435,y:700,d:'Cabecera 1A (cierre)'},{id:'P2',n:2,t:'Fijo',x:565,y:620,d:'Cabecera 2B'},
+ {id:'P3',n:3,t:'Fijo',x:250,y:820,d:'Entrada principal'},{id:'P4',n:4,t:'Fijo',x:720,y:770,d:'Zona de salida'},
+ {id:'P5',n:5,t:'Fijo',x:620,y:800,d:'Control de salida'},{id:'P6',n:6,t:'Fijo',x:435,y:300,d:'Cabecera 1A'},
+ {id:'P7',n:7,t:'Fijo',x:435,y:380,d:'Cabecera 2A'},{id:'P8',n:8,t:'Fijo',x:565,y:700,d:'Cabecera 6B'},
+ {id:'P9',n:9,t:'Fijo',x:435,y:620,d:'Cabecera 5A'},{id:'P10',n:10,t:'Fijo',x:950,y:470,d:'Lote diagonal centro'},
+ {id:'P11',n:11,t:'Fijo',x:935,y:600,d:'Lote diagonal inf.'},{id:'P12',n:12,t:'Fijo',x:435,y:460,d:'Cabecera 3A'},
+ {id:'P13',n:13,t:'Fijo',x:435,y:540,d:'Cabecera 4A'},{id:'P14',n:14,t:'Flotante',x:165,y:330,d:'Flotante izq. 1A'},
+ {id:'P15',n:15,t:'Flotante',x:165,y:450,d:'Flotante izq. 3A'},{id:'P16',n:16,t:'Flotante',x:165,y:570,d:'Flotante izq. 4A'},
+ {id:'P17',n:17,t:'Flotante',x:165,y:690,d:'Flotante izq. 6A'},{id:'P18',n:18,t:'Fijo',x:915,y:330,d:'Lote diagonal sup.'},
+ {id:'P19',n:19,t:'Fijo',x:565,y:300,d:'Cabecera 1B'},{id:'P20',n:20,t:'Fijo',x:565,y:380,d:'Cabecera 2B sup.'},
+ {id:'P21',n:21,t:'Fijo',x:565,y:460,d:'Cabecera 3B'},{id:'P22',n:22,t:'Fijo',x:565,y:540,d:'Cabecera 4B'}
+];
+// ---- Voluntarios (espejo normalizado de la hoja Voluntarios) ----
+var VOL = {
+ V001:{n:'Robert Marte',t:'+18297616366',td:'(829) 761-6366',c:'El Doral'},
+ V002:{n:'Malvin Rijo',t:'+18496204020',td:'(849) 620-4020',c:'Ámbar'},
+ V003:{n:'Esteban Guzmán',t:'+18099138413',td:'(809) 913-8413',c:'Ámbar'},
+ V005:{n:'Delvis Muñoz',t:'+18292083866',td:'(829) 208-3866',c:'El Doral'},
+ V006:{n:'Robert Burgos',t:'+18096353507',td:'(809) 635-3507',c:'El Doral'},
+ V007:{n:'Ucene García',t:'+18094041263',td:'(809) 404-1263',c:'El Doral'},
+ V008:{n:'Valentín Núñez',t:'+18496317337',td:'(849) 631-7337',c:'El Doral'},
+ V009:{n:'Edison Padilla',t:'+18294991212',td:'(829) 499-1212',c:'El Doral'},
+ V010:{n:'Juan Luis Pérez',t:'+18293917575',td:'(829) 391-7575',c:'El Doral'},
+ V011:{n:'Guillermo Sánchez',t:'+18098869418',td:'(809) 886-9418',c:'El Doral'},
+ V013:{n:'Varleny López',t:'+18099136359',td:'(809) 913-6359',c:'El Doral'},
+ V014:{n:'Densy García',t:'+18096976032',td:'(809) 697-6032',c:'El Doral'},
+ V015:{n:'Bacilio Muñoz',t:'+18494321487',td:'(849) 432-1487',c:'El Doral'},
+ V016:{n:'Aris Acosta',t:'+18293276400',td:'(829) 327-6400',c:'Mata Larga'},
+ V017:{n:'Alfredo Marte',t:'+18098585815',td:'(809) 858-5815',c:'Capotillo'},
+ V020:{n:'Gregorio Guillén',t:'+18293536070',td:'(829) 353-6070',c:'El Doral'},
+ V021:{n:'Natanael Marte',t:'+18498464983',td:'(849) 846-4983',c:'Pimentel'},
+ V022:{n:'José Pérez',t:'+18098808797',td:'(809) 880-8797',c:'Simón Bolívar'},
+ V023:{n:'Francisco Jiménez',t:'+18093037846',td:'(809) 303-7846',c:'Simón Bolívar'},
+ V024:{n:'Abdías Ledoux',t:'+18297271195',td:'(829) 727-1195',c:'27 de Febrero'},
+ V026:{n:'Robles',t:'+18298563240',td:'(829) 856-3240',c:'Simón Bolívar'},
+ V031:{n:'Bernardo Rodríguez',t:'',td:'',c:''} // sin teléfono (muestra ámbar)
+};
+// ---- Asignaciones de muestra: clave "Dia|Turno|Punto" = ID_Voluntario ----
+var ASIGN = {
+ 'Viernes|Intermedio|P6':'V001','Viernes|Intermedio|P19':'V002','Viernes|Intermedio|P7':'V003',
+ 'Viernes|Intermedio|P12':'V005','Viernes|Intermedio|P9':'V021','Viernes|Intermedio|P1':'V007',
+ 'Viernes|Intermedio|P2':'V006','Viernes|Intermedio|P13':'V015','Viernes|Intermedio|P14':'V031',
+ 'Viernes|Intermedio|P15':'V023','Viernes|Intermedio|P16':'V026','Viernes|Intermedio|P17':'V017',
+ 'Viernes|Tarde|P6':'V001','Viernes|Tarde|P19':'V002','Viernes|Tarde|P7':'V003','Viernes|Tarde|P1':'V011',
+ 'Viernes|Tarde|P20':'V014','Viernes|Tarde|P22':'V010','Viernes|Tarde|P21':'V009','Viernes|Tarde|P12':'V013',
+ 'Viernes|Tarde|P13':'V008','Viernes|Tarde|P9':'V016','Viernes|Tarde|P18':'V022','Viernes|Tarde|P17':'V024',
+ 'Domingo|Intermedio|P6':'V001','Domingo|Intermedio|P7':'V002','Domingo|Intermedio|P19':'V003',
+ 'Domingo|Intermedio|P1':'V014','Domingo|Intermedio|P18':'V020','Domingo|Intermedio|P2':'V007',
+ 'Domingo|Tarde|P6':'V001','Domingo|Tarde|P19':'V002','Domingo|Tarde|P7':'V003'
+};
+
+function colorFor(p,vol){ if(p.t==='Flotante') return '#e11d2a'; if(!vol) return '#9aa2aa'; return vol.t?'#1f9d55':'#e0a800'; }
+
+function render(){
+  var dia=document.getElementById('dia').value, turno=document.getElementById('turno').value;
+  var g=document.getElementById('markers'); g.innerHTML=''; var ns='http://www.w3.org/2000/svg';
+  PUNTOS.forEach(function(p){
+    var vid=ASIGN[dia+'|'+turno+'|'+p.id], vol=vid?VOL[vid]:null;
+    var grp=document.createElementNS(ns,'g'); grp.setAttribute('class','marker');
+    grp.onclick=function(){ openModal(p,vol,dia,turno); };
+    var c=document.createElementNS(ns,'circle');
+    c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',15);
+    c.setAttribute('fill',colorFor(p,vol));c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',2);
+    var t=document.createElementNS(ns,'text');t.setAttribute('x',p.x);t.setAttribute('y',p.y);t.setAttribute('class','mnum');t.textContent=p.n;
+    grp.appendChild(c);grp.appendChild(t);g.appendChild(grp);
+  });
+}
+function r(k,v){return '<div class="row"><span>'+k+'</span><span>'+v+'</span></div>';}
+function openModal(p,vol,dia,turno){
+  document.getElementById('m-titulo').textContent='Punto '+p.n+' · '+p.t;
+  var b=document.getElementById('m-body');
+  if(!vol){ b.innerHTML=r('Estado','<b>Sin asignar</b>')+r('Ubicación',p.d); }
+  else{
+    var relId=ASIGN[dia+'|Tarde|'+p.id], rel=relId?VOL[relId]:null;
+    b.innerHTML=r('Voluntario','<b>'+vol.n+'</b>')+r('Congregación',vol.c||'—')+r('Turno',turno)
+      +r('Próximo relevo',(rel&&relId!==(ASIGN[dia+'|'+turno+'|'+p.id]))?rel.n:'— sin relevo —')
+      +r('Ubicación',p.d)
+      +(vol.t?'<a class="call" href="tel:'+vol.t+'">📞 Llamar '+vol.td+'</a>':r('Teléfono','<b style="color:#e0a800">No registrado</b>'));
+  }
+  document.getElementById('overlay').style.display='flex';
+}
+document.getElementById('dia').onchange=render;
+document.getElementById('turno').onchange=render;
+document.getElementById('close').onclick=function(){document.getElementById('overlay').style.display='none';};
+document.getElementById('overlay').onclick=function(e){if(e.target.id==='overlay')e.target.style.display='none';};
+render();
+</script>
+</body>
+</html>

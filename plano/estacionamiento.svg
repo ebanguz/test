@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1100" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Plano de estacionamiento - Salón de Asambleas">
+  <defs>
+    <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9dde1"/>
+      <stop offset="1" stop-color="#c7ccd1"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22a45d"/>
+      <stop offset="1" stop-color="#138a48"/>
+    </linearGradient>
+    <style>
+      .lbl{fill:#1f2937;font-weight:700}
+      .rowlbl{fill:#ffffff;font-weight:700;font-size:15px}
+      .stall{stroke:#ffffff;stroke-width:2}
+      .marker{cursor:pointer}
+      .mnum{fill:#ffffff;font-weight:700;font-size:13px;text-anchor:middle;dominant-baseline:central}
+      .arrow{fill:#ffffff}
+    </style>
+  </defs>
+
+  <!-- ===== Fondo general ===== -->
+  <rect x="0" y="0" width="1200" height="1100" fill="#ffffff"/>
+
+  <!-- ===== Salón de Asambleas ===== -->
+  <g>
+    <path d="M80,55 h120 v18 h-120 z" fill="none" stroke="#1f2937" stroke-width="2"/>
+    <path d="M200,40 h360 l0,30 40,0 0,60 -440,0 z" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+    <text x="380" y="78" text-anchor="middle" class="lbl" font-size="22" letter-spacing="2">SALÓN DE ASAMBLEAS</text>
+    <!-- conector hacia el estacionamiento -->
+    <path d="M360,130 v70 h20 v-70 z" fill="#eef1f3" stroke="#cdd3d8"/>
+    <!-- planta decorativa azul -->
+    <circle cx="250" cy="165" r="16" fill="#1f6fb2"/>
+  </g>
+
+  <!-- ===== Superficie del estacionamiento (asfalto) ===== -->
+  <path d="M130,205 H770 L1075,250 1110,360 1095,640 980,690 760,1010 250,1010 130,860 Z"
+        fill="url(#asphalt)" stroke="#b6bcc2" stroke-width="2"/>
+
+  <!-- borde verde izquierdo (Centro Educativo) -->
+  <path d="M130,860 L130,560 150,560 150,860 Z" fill="url(#green)"/>
+  <text x="70" y="790" class="lbl" font-size="15" transform="rotate(-90 70 790)" fill="#555">Centro Educativo</text>
+
+  <!-- ===== Pasillo central + escaleras ===== -->
+  <rect x="455" y="235" width="90" height="700" fill="#eef1f3" stroke="#cdd3d8"/>
+  <!-- escaleras (hatch) arriba, medio y abajo -->
+  <g stroke="#9aa2aa" stroke-width="2">
+    <line x1="455" y1="250" x2="545" y2="250"/><line x1="455" y1="262" x2="545" y2="262"/><line x1="455" y1="274" x2="545" y2="274"/>
+    <line x1="455" y1="560" x2="545" y2="560"/><line x1="455" y1="572" x2="545" y2="572"/><line x1="455" y1="584" x2="545" y2="584"/>
+    <line x1="455" y1="905" x2="545" y2="905"/><line x1="455" y1="917" x2="545" y2="917"/><line x1="455" y1="929" x2="545" y2="929"/>
+  </g>
+
+  <!-- ===== Filas de estacionamiento (medianas verdes A / B) ===== -->
+  <!-- macro para cada fila: dos barras verdes (A izq, B der) + etiqueta -->
+  <g>
+    <!-- fila 1 -->
+    <rect x="165" y="290" width="270" height="22" rx="4" fill="url(#green)"/>
+    <rect x="565" y="290" width="205" height="22" rx="4" fill="url(#green)"/>
+    <text x="445" y="306" text-anchor="end" class="rowlbl" fill="#0c5">1A</text>
+    <text x="555" y="306" class="rowlbl" fill="#0c5">1B</text>
+    <!-- fila 2 -->
+    <rect x="165" y="370" width="270" height="22" rx="4" fill="url(#green)"/>
+    <rect x="565" y="370" width="205" height="22" rx="4" fill="url(#green)"/>
+    <text x="445" y="386" text-anchor="end" class="rowlbl" fill="#0c5">2A</text>
+    <text x="555" y="386" class="rowlbl" fill="#0c5">2B</text>
+    <!-- fila 3 -->
+    <rect x="165" y="450" width="270" height="22" rx="4" fill="url(#green)"/>
+    <rect x="565" y="450" width="205" height="22" rx="4" fill="url(#green)"/>
+    <text x="445" y="466" text-anchor="end" class="rowlbl" fill="#0c5">3A</text>
+    <text x="555" y="466" class="rowlbl" fill="#0c5">3B</text>
+    <!-- fila 4 -->
+    <rect x="165" y="530" width="270" height="22" rx="4" fill="url(#green)"/>
+    <rect x="565" y="530" width="205" height="22" rx="4" fill="url(#green)"/>
+    <text x="445" y="546" text-anchor="end" class="rowlbl" fill="#0c5">4A</text>
+    <text x="555" y="546" class="rowlbl" fill="#0c5">4B</text>
+    <!-- fila 5 -->
+    <rect x="165" y="610" width="270" height="22" rx="4" fill="url(#green)"/>
+    <rect x="565" y="610" width="205" height="22" rx="4" fill="url(#green)"/>
+    <text x="445" y="626" text-anchor="end" class="rowlbl" fill="#0c5">5A</text>
+    <text x="555" y="626" class="rowlbl" fill="#0c5">5B</text>
+    <!-- fila 6 -->
+    <rect x="165" y="690" width="270" height="22" rx="4" fill="url(#green)"/>
+    <rect x="565" y="690" width="205" height="22" rx="4" fill="url(#green)"/>
+    <text x="445" y="706" text-anchor="end" class="rowlbl" fill="#0c5">6A</text>
+    <text x="555" y="706" class="rowlbl" fill="#0c5">6B</text>
+  </g>
+
+  <!-- banda verde curva inferior (entrada) -->
+  <path d="M150,760 Q150,860 250,860 H700 Q760,860 760,800 L740,760 Z" fill="url(#green)" opacity="0.9"/>
+
+  <!-- ===== Lote diagonal derecho (estacionamiento angular) ===== -->
+  <g stroke="#ffffff" stroke-width="2" fill="#e3e7ea">
+    <polygon points="845,265 1045,300 1035,345 835,310"/>
+    <polygon points="850,330 1050,365 1040,410 840,375"/>
+    <polygon points="855,395 1055,430 1045,475 845,440"/>
+    <polygon points="860,460 1060,495 1050,540 850,505"/>
+    <polygon points="865,525 1045,558 1035,603 855,570"/>
+    <polygon points="868,592 1010,618 1000,663 858,637"/>
+  </g>
+  <!-- rampa oscura -->
+  <path d="M1050,300 L1130,360 1095,660 1010,690 1075,470 Z" fill="#2b3036"/>
+
+  <!-- ===== Entrada / Salida ===== -->
+  <text x="200" y="905" class="lbl" font-size="14" fill="#c0392b">ENTRADA</text>
+  <g class="arrow" fill="#1f9d55"><path d="M180,940 l16,-9 0,18 z"/><path d="M205,940 l16,-9 0,18 z"/></g>
+  <text x="780" y="700" class="lbl" font-size="14" fill="#c0392b">SALIDA</text>
+  <g class="arrow" fill="#c0392b"><path d="M820,720 l-16,-9 0,18 z"/></g>
+
+  <!-- ===== MARCADORES DE PUNTOS P1..P22 ===== -->
+  <!-- Fijo=gris #5b6770 · Flotante=rojo #e11d2a (ver leyenda) -->
+  <g class="markers">
+    <!-- A-side cabeceras -->
+    <g class="marker" id="P6"><circle cx="435" cy="300" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="300" class="mnum">6</text></g>
+    <g class="marker" id="P7"><circle cx="435" cy="380" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="380" class="mnum">7</text></g>
+    <g class="marker" id="P12"><circle cx="435" cy="460" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="460" class="mnum">12</text></g>
+    <g class="marker" id="P13"><circle cx="435" cy="540" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="540" class="mnum">13</text></g>
+    <g class="marker" id="P9"><circle cx="435" cy="620" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="620" class="mnum">9</text></g>
+    <g class="marker" id="P1"><circle cx="435" cy="700" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="435" y="700" class="mnum">1</text></g>
+    <!-- B-side cabeceras -->
+    <g class="marker" id="P19"><circle cx="565" cy="300" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="300" class="mnum">19</text></g>
+    <g class="marker" id="P20"><circle cx="565" cy="380" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="380" class="mnum">20</text></g>
+    <g class="marker" id="P21"><circle cx="565" cy="460" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="460" class="mnum">21</text></g>
+    <g class="marker" id="P22"><circle cx="565" cy="540" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="540" class="mnum">22</text></g>
+    <g class="marker" id="P2"><circle cx="565" cy="620" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="620" class="mnum">2</text></g>
+    <g class="marker" id="P8"><circle cx="565" cy="700" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="565" y="700" class="mnum">8</text></g>
+    <!-- Flotantes (izquierda, en rojo) -->
+    <g class="marker" id="P14"><circle cx="165" cy="330" r="14" fill="#e11d2a" stroke="#fff" stroke-width="2"/><text x="165" y="330" class="mnum">14</text></g>
+    <g class="marker" id="P15"><circle cx="165" cy="450" r="14" fill="#e11d2a" stroke="#fff" stroke-width="2"/><text x="165" y="450" class="mnum">15</text></g>
+    <g class="marker" id="P16"><circle cx="165" cy="570" r="14" fill="#e11d2a" stroke="#fff" stroke-width="2"/><text x="165" y="570" class="mnum">16</text></g>
+    <g class="marker" id="P17"><circle cx="165" cy="690" r="14" fill="#e11d2a" stroke="#fff" stroke-width="2"/><text x="165" y="690" class="mnum">17</text></g>
+    <!-- Lote diagonal derecho -->
+    <g class="marker" id="P18"><circle cx="915" cy="330" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="915" y="330" class="mnum">18</text></g>
+    <g class="marker" id="P10"><circle cx="950" cy="470" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="950" y="470" class="mnum">10</text></g>
+    <g class="marker" id="P11"><circle cx="935" cy="600" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="935" y="600" class="mnum">11</text></g>
+    <!-- Entrada / Salida -->
+    <g class="marker" id="P3"><circle cx="250" cy="820" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="250" y="820" class="mnum">3</text></g>
+    <g class="marker" id="P5"><circle cx="620" cy="800" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="620" y="800" class="mnum">5</text></g>
+    <g class="marker" id="P4"><circle cx="720" cy="770" r="14" fill="#5b6770" stroke="#fff" stroke-width="2"/><text x="720" y="770" class="mnum">4</text></g>
+  </g>
+
+  <!-- ===== Leyenda ===== -->
+  <g>
+    <rect x="820" y="940" width="300" height="40" rx="4" fill="#9aa2aa"/>
+    <text x="970" y="958" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Acomodadores de Estacionamiento</text>
+    <text x="970" y="974" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Puntos Fijos</text>
+    <rect x="820" y="985" width="300" height="40" rx="4" fill="#e11d2a"/>
+    <text x="970" y="1003" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Acomodadores de Estacionamiento</text>
+    <text x="970" y="1019" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Flotantes</text>
+  </g>
+</svg>
